@@ -30,9 +30,6 @@ option(
     OFF
 )
 
-# tests/ e benchmark/ NAO estao nesta branch: eles vivem na branch
-# dev/tests-benchmark, para a master ficar so com o addon. Por isso os dois
-# option() abaixo tem padrao OFF aqui; naquela branch, ON.
 # O nucleo matematico (perlin_core.hpp, permutation_table.hpp,
 # fractal.hpp) nao depende de godot-cpp. Desligar PERLIN_BUILD_EXTENSION
 # permite compilar testes e benchmark sem sequer configurar o submodulo,
@@ -46,13 +43,13 @@ option(
 option(
     PERLIN_BUILD_TESTS
     "Compila os testes do nucleo matematico"
-    OFF
+    ON
 )
 
 option(
     PERLIN_BUILD_BENCHMARK
     "Compila o harness de benchmark"
-    OFF
+    ON
 )
 
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -243,29 +240,24 @@ endif()
 if(PERLIN_BUILD_TESTS)
     enable_testing()
 
-    # tests/ vive na branch dev/tests-benchmark. O alvo so entra quando a
-    # fonte estiver presente, para -DPERLIN_BUILD_TESTS=ON nao quebrar aqui
-    # nem nas branches de demo, que tem outros testes.
-    if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_core.cpp)
-        add_executable(
-            perlin_tests
-            tests/test_core.cpp
-        )
+    add_executable(
+        perlin_tests
+        tests/test_core.cpp
+    )
 
-        perlin_apply_common_options(perlin_tests)
+    perlin_apply_common_options(perlin_tests)
 
-        add_test(
-            NAME nucleo_matematico
-            COMMAND perlin_tests
-        )
-    endif()
+    add_test(
+        NAME nucleo_matematico
+        COMMAND perlin_tests
+    )
 endif()
 
 #-----------------------------------------------------------------------
 # Benchmark -- sem godot-cpp
 #-----------------------------------------------------------------------
 
-if(PERLIN_BUILD_BENCHMARK AND EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/benchmark/benchmark_main.cpp)
+if(PERLIN_BUILD_BENCHMARK)
     add_executable(
         perlin_benchmark
         benchmark/benchmark_main.cpp
