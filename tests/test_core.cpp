@@ -1,9 +1,5 @@
 // Testes do núcleo matemático, sem Godot.
 //
-// PerlinCore, PermutationTable e a camada fractal foram mantidos livres
-// de godot-cpp exatamente para permitir isto: exercitar a matemática sem
-// subir a engine. Este binário não linka godot-cpp.
-//
 // Compilar e rodar:
 //   cmake -B build-tests -G Ninja -DPERLIN_BUILD_EXTENSION=OFF -DPERLIN_BUILD_TESTS=ON
 //   cmake --build build-tests; ctest --test-dir build-tests --output-on-failure

@@ -1,18 +1,11 @@
 // Harness de benchmark do núcleo de ruído.
 //
-// Existe para que os tempos citados no relatório sejam reproduzíveis. O
-// número de ~6ms que aparece no capítulo 4 era medição manual, sem
-// nenhum código que o gerasse; qualquer valor publicado a partir de
-// agora deve sair daqui, com a configuração de build declarada junto.
 //
 //   cmake -B build-bench -G Ninja -DPERLIN_BUILD_EXTENSION=OFF \
 //         -DPERLIN_BUILD_BENCHMARK=ON -DCMAKE_BUILD_TYPE=Release
 //   cmake --build build-bench
 //   ./build-bench/perlin_benchmark          # tabela legível
 //   ./build-bench/perlin_benchmark --csv    # CSV para o relatório
-//
-// O laço reproduz NoiseBase::get_fbm_image_data sobre um buffer simples:
-// a matemática medida é a mesma, sem o custo de godot-cpp no meio.
 
 #include "fractal.hpp"
 #include "perlin_core.hpp"
