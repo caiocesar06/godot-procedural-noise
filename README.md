@@ -7,7 +7,7 @@ via GDExtension. O núcleo matemático não depende da engine e é testado
 isoladamente.
 
 **Estado atual:** apenas Perlin Noise está implementado. A arquitetura já
-está preparada para receber outros algoritmos — a classe base `NoiseBase`
+está preparada para receber outros algoritmos. A classe base `NoiseBase`
 concentra oitavas, persistência, lacunaridade e tipo de fractal, de modo que
 um novo ruído precisa fornecer somente `get_noise_2d` e `get_noise_3d`.
 Simplex Noise é trabalho em andamento em outra frente e **ainda não faz
@@ -31,11 +31,11 @@ Requisito: Godot Engine 4.4 ou superior ([download](https://godotengine.org/down
    Godot (`res://`).
 3. Feche e reabra o editor.
 
-É só isso: esta é uma **GDExtension**, não um plugin de editor. Ela carrega
-sozinha e não aparece em *Project Settings → Plugins*. Se as classes não
-aparecerem no autocomplete depois de reabrir o editor, confira se os
-arquivos de runtime (`libgcc_s_seh-1.dll`, `libwinpthread-1.dll`,
-`libgomp-1.dll` no Windows) vieram junto na pasta `bin/`.
+É só isso: como se trata de uma **GDExtension**, e não de um plugin de editor,
+ela carrega sozinha e não aparece em *Project Settings → Plugins*. Se as classes
+não surgirem no autocomplete depois de reabrir o editor, confira se as DLLs de
+runtime (`libgcc_s_seh-1.dll`, `libwinpthread-1.dll`, `libgomp-1.dll` no
+Windows) estão na pasta `bin/`.
 
 ### Exemplo de uso
 
@@ -106,8 +106,8 @@ Geração em lote (tudo em C++, paralelizado):
 | `get_solid_voxel_transforms(...)` | `PackedFloat32Array` | direto em `MultiMesh.set_buffer` |
 
 > Nota: `get_fbm_image_data` e `get_fbm_volume_data` respeitam
-> `fractal_type`, então o `fbm` no nome é herança histórica — elas geram
-> também Ridged e Billow.
+> `fractal_type`, então o `fbm` no nome ficou por compatibilidade histórica:
+> ambas geram também Ridged e Billow.
 
 ### Sobre a faixa de valores
 
@@ -133,7 +133,7 @@ observado em vez de assumir `[-1, 1]`.
 ### Requisitos
 
 - CMake 3.16+, Ninja, Python 3 (para o submódulo `godot-cpp`)
-- Compilador C++17 com OpenMP — GCC via MSYS2/MinGW UCRT64 no Windows
+- Compilador C++17 com OpenMP (no Windows, GCC via MSYS2/MinGW UCRT64)
 
 ### Compilar
 
@@ -145,8 +145,8 @@ cmake --build build
 ```
 
 Os binários vão direto para `project/addons/perlin_noise/bin/`. Depois de
-recompilar, **feche e reabra o editor** — o hot-reload de GDExtension não é
-confiável.
+recompilar, **feche e reabra o editor**, uma vez que o hot-reload de
+GDExtension não é confiável.
 
 Se você clonou sem `--recursive`:
 
@@ -178,9 +178,8 @@ medida contra a cota teórica.
 ./build-core/perlin_benchmark --csv    # CSV
 ```
 
-Ele imprime junto a configuração de build usada (compilador, OpenMP,
-fast-math), porque medições com e sem `-ffast-math` não são comparáveis
-entre si.
+A saída informa também a configuração de build (compilador, OpenMP e
+fast-math), já que medições com e sem `-ffast-math` não são comparáveis.
 
 ### Build de desempenho vs. build de precisão
 
@@ -216,9 +215,9 @@ Simplex Noise) herdando toda a camada fractal, OpenMP e as APIs em lote de
 
 ## Créditos e Licença
 
-- Pesquisador Principal: Caio César Nascimento Silva
+- Pesquisador principal: Caio César Nascimento Silva
 - Orientação: Prof. Luis Alberto D'Afonseca
-- Instituição: CEFET-MG — Departamento de Matemática (NG)
+- Instituição: CEFET-MG, Departamento de Matemática (NG)
 - Licença: MIT (veja [LICENSE](LICENSE)).
 
-Desenvolvido no escopo do Edital DPPG Nº 94/2025 — PIBIC FAPEMIG.
+Desenvolvido no Edital DPPG Nº 94/2025 (PIBIC FAPEMIG).
