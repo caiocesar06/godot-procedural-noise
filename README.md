@@ -1,6 +1,6 @@
 # Godot Procedural Noise GDExtension
 
-[![Build Status](https://img.shields.io/github/actions/workflow/status/caiocesar06/godot-perlin-noise/build_addon.yml?branch=master&style=flat-square)](https://github.com/caiocesar06/godot-perlin-noise/actions)
+[![Build Status](https://img.shields.io/github/actions/workflow/status/caiocesar06/godot-procedural-noise/build_addon.yml?branch=master&style=flat-square)](https://github.com/caiocesar06/godot-procedural-noise/actions)
 
 Biblioteca de geração procedural para Godot 4, escrita em C++17 e integrada
 via GDExtension. O núcleo matemático não depende da engine e é testado
@@ -70,7 +70,9 @@ C++ é uma. Toda iteração pesada tem uma API em lote correspondente.
 
 ### API
 
-Propriedades (todas na base, portanto comuns a qualquer ruído futuro):
+Propriedades (`seed`, `octaves`, `persistence`, `lacunarity`,
+`weighted_strength` e `fractal_type` vivem em `NoiseBase`, portanto são comuns
+a qualquer ruído futuro; `fade_mode` é específica de `PerlinNoise`):
 
 | Propriedade | Tipo | Faixa | Padrão |
 |---|---|---|---|
@@ -78,6 +80,7 @@ Propriedades (todas na base, portanto comuns a qualquer ruído futuro):
 | `octaves` | int | 1–16 | `4` |
 | `persistence` | float | 0.0–1.0 | `0.5` |
 | `lacunarity` | float | 1.0–4.0 | `2.0` |
+| `weighted_strength` | float | 0.0–1.0 | `0.0` |
 | `fractal_type` | enum | `FRACTAL_FBM`, `FRACTAL_RIDGED`, `FRACTAL_BILLOW` | `FRACTAL_FBM` |
 | `fade_mode` | enum | `FADE_NONE`, `FADE_CUBIC`, `FADE_QUINTIC` | `FADE_QUINTIC` |
 
@@ -109,14 +112,14 @@ Geração em lote (tudo em C++, paralelizado):
 ### Sobre a faixa de valores
 
 O Perlin gradiente **não** produz valores em toda a faixa `[-1, 1]`, e 2D e
-3D não têm o mesmo alcance. Medido sobre 400 mil amostras
-(`tests/test_core.cpp`):
+3D não têm o mesmo alcance. Medido sobre 400 mil amostras em precisão `double`
+e tabela `G3D[16][3]` (`tests/test_core.cpp`, `seed = 42`):
 
 | Configuração | Mínimo | Máximo | Ocupação de `[0, 255]` |
 |---|---|---|---|
 | 2D, 1 oitava | −0,697 | 0,705 | 70% |
-| 3D, 1 oitava | −0,956 | 0,986 | 97% |
-| fBm 2D, 6 oitavas | −0,434 | 0,432 | 43% |
+| 3D, 1 oitava | −0,957 | 0,959 | 96% |
+| fBm 2D, 6 oitavas | −0,473 | 0,444 | 46% |
 
 Como o fBm normaliza pela soma das amplitudes, somar oitavas concentra a
 distribuição em torno de zero. Por isso imagens com muitas oitavas saem
@@ -135,8 +138,8 @@ observado em vez de assumir `[-1, 1]`.
 ### Compilar
 
 ```bash
-git clone --recursive https://github.com/caiocesar06/godot-perlin-noise.git
-cd godot-perlin-noise
+git clone --recursive https://github.com/caiocesar06/godot-procedural-noise.git
+cd godot-procedural-noise
 cmake -B build -G Ninja
 cmake --build build
 ```
@@ -203,10 +206,19 @@ recomendação é mantê-lo desligado, que é o padrão.
 
 ---
 
+## Adicionando novos algoritmos de ruído
+
+Para implementar e integrar um novo algoritmo em `src/noises/` (por exemplo,
+Simplex Noise) herdando toda a camada fractal, OpenMP e as APIs em lote de
+`NoiseBase`, consulte o guia em [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
 ## Créditos e Licença
 
 - Pesquisador Principal: Caio César Nascimento Silva
 - Orientação: Prof. Luis Alberto D'Afonseca
 - Instituição: CEFET-MG — Departamento de Matemática (NG)
+- Licença: MIT (veja [LICENSE](LICENSE)).
 
 Desenvolvido no escopo do Edital DPPG Nº 94/2025 — PIBIC FAPEMIG.
