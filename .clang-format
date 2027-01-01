@@ -1,0 +1,46 @@
+BasedOnStyle: LLVM
+Language: Cpp
+Standard: c++17
+
+# Largura e indentacao
+ColumnLimit: 100
+UseTab: Never
+IndentWidth: 4
+TabWidth: 4
+ContinuationIndentWidth: 4
+AccessModifierOffset: -4
+NamespaceIndentation: All
+IndentCaseLabels: false
+
+# Chaves e blocos (K&R / Attach)
+BreakBeforeBraces: Attach
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+
+# Ponteiros, referencias e const
+PointerAlignment: Left
+QualifierAlignment: Left
+
+# Includes (header proprio -> projeto -> godot-cpp -> STL)
+SortIncludes: CaseSensitive
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^"(common|noises)/'
+    Priority: 1
+  - Regex: '^<godot_cpp/'
+    Priority: 2
+  - Regex: '^<'
+    Priority: 3
+  - Regex: '.*'
+    Priority: 1
+
+# Quebras e alinhamento
+AlignAfterOpenBracket: Align
+BinPackArguments: true
+BinPackParameters: true
+AlignConsecutiveAssignments: None
+AlignConsecutiveDeclarations: None
+ReflowComments: false
+FixNamespaceComments: true

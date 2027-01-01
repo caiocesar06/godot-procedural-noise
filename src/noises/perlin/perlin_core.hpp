@@ -1,9 +1,10 @@
 #pragma once
 
-#include <cstdint>
-#include <cmath>
-
 #include "permutation_table.hpp"
+
+#include <cmath>
+#include <cstdint>
+
 
 namespace godot {
 
@@ -21,12 +22,19 @@ namespace godot {
 
         explicit PerlinCore(int64_t p_seed) : _hash(p_seed) {}
 
-        void set_seed(int64_t p_seed) { _hash.reseed(p_seed); }
-        int64_t get_seed() const { return _hash.get_seed(); }
+        void set_seed(int64_t p_seed) {
+            _hash.reseed(p_seed);
+        }
+        int64_t get_seed() const {
+            return _hash.get_seed();
+        }
 
-        void set_fade_mode(FadeMode mode) { _fade_mode = mode; }
-        FadeMode get_fade_mode() const { return _fade_mode; }
-
+        void set_fade_mode(FadeMode mode) {
+            _fade_mode = mode;
+        }
+        FadeMode get_fade_mode() const {
+            return _fade_mode;
+        }
 
         // --- Funções Matemáticas Utilitárias --- //
 
@@ -47,7 +55,6 @@ namespace godot {
             return _hash.hash(x);
         }
 
-
         // --- Gradientes --- //
 
         static constexpr double SUPREMUM_2D = 0.70710678118654752;
@@ -55,10 +62,14 @@ namespace godot {
 
         static inline double grad_2d(int64_t hash, double x, double y) {
             static constexpr double G2D[8][2] = {
-                { 1.0, 0.0 }, {-1.0, 0.0 },
-                { 0.0, 1.0 }, { 0.0, -1.0 },
-                { SUPREMUM_2D, SUPREMUM_2D }, {-SUPREMUM_2D, SUPREMUM_2D },     // vetores diagonais
-                { SUPREMUM_2D, -SUPREMUM_2D }, {-SUPREMUM_2D, -SUPREMUM_2D }    // de normas iguais a um
+                {1.0, 0.0},
+                {-1.0, 0.0},
+                {0.0, 1.0},
+                {0.0, -1.0},
+                {SUPREMUM_2D, SUPREMUM_2D},
+                {-SUPREMUM_2D, SUPREMUM_2D}, // vetores diagonais
+                {SUPREMUM_2D, -SUPREMUM_2D},
+                {-SUPREMUM_2D, -SUPREMUM_2D} // de normas iguais a um
             };
             const int64_t h = hash & 7;
             return G2D[h][0] * x + G2D[h][1] * y;
@@ -66,15 +77,12 @@ namespace godot {
 
         static inline double grad_3d(int64_t hash, double x, double y, double z) {
             static constexpr double G3D[16][3] = {
-                { 1.0,  1.0,  0.0}, { 1.0,  1.0,  0.0}, // duplica
-                {-1.0,  1.0,  0.0}, {-1.0,  1.0,  0.0}, // duplica
-                { 0.0, -1.0,  1.0}, { 0.0, -1.0,  1.0}, // duplica
-                { 0.0, -1.0, -1.0}, { 0.0, -1.0, -1.0}, // duplica
-                { 1.0, -1.0,  0.0}, {-1.0, -1.0,  0.0},
-                { 1.0,  0.0,  1.0}, {-1.0,  0.0,  1.0},
-                { 1.0,  0.0, -1.0}, {-1.0,  0.0, -1.0},
-                { 0.0,  1.0,  1.0}, { 0.0,  1.0, -1.0}
-            };
+                {1.0, 1.0, 0.0},   {1.0, 1.0, 0.0},   // duplica
+                {-1.0, 1.0, 0.0},  {-1.0, 1.0, 0.0},  // duplica
+                {0.0, -1.0, 1.0},  {0.0, -1.0, 1.0},  // duplica
+                {0.0, -1.0, -1.0}, {0.0, -1.0, -1.0}, // duplica
+                {1.0, -1.0, 0.0},  {-1.0, -1.0, 0.0}, {1.0, 0.0, 1.0}, {-1.0, 0.0, 1.0},
+                {1.0, 0.0, -1.0},  {-1.0, 0.0, -1.0}, {0.0, 1.0, 1.0}, {0.0, 1.0, -1.0}};
             const int64_t h = hash & 15;
             return G3D[h][0] * x + G3D[h][1] * y + G3D[h][2] * z;
         }
@@ -99,17 +107,9 @@ namespace godot {
             const int64_t ba = hash(hash(i + 1) + j);
             const int64_t bb = hash(hash(i + 1) + j + 1);
 
-            const double x1 = lerp(
-                u,
-                grad_2d(aa, xf      , yf      ),
-                grad_2d(ba, xf - 1.0, yf      )
-            );
+            const double x1 = lerp(u, grad_2d(aa, xf, yf), grad_2d(ba, xf - 1.0, yf));
 
-            const double x2 = lerp(
-                u,
-                grad_2d(ab, xf      , yf - 1.0),
-                grad_2d(bb, xf - 1.0, yf - 1.0)
-            );
+            const double x2 = lerp(u, grad_2d(ab, xf, yf - 1.0), grad_2d(bb, xf - 1.0, yf - 1.0));
 
             return lerp(v, x1, x2);
         }
@@ -138,31 +138,19 @@ namespace godot {
             const int64_t ba = hash(b) + k;
             const int64_t bb = hash(b + 1) + k;
 
-            const double x1 = lerp(
-                u,
-                grad_3d(hash(aa    ), xf      , yf      , zf      ),
-                grad_3d(hash(ba    ), xf - 1.0, yf      , zf      )
-            );
-            const double x2 = lerp(
-                u,
-                grad_3d(hash(ab    ), xf      , yf - 1.0, zf      ),
-                grad_3d(hash(bb    ), xf - 1.0, yf - 1.0, zf      )
-            );
+            const double x1 =
+                lerp(u, grad_3d(hash(aa), xf, yf, zf), grad_3d(hash(ba), xf - 1.0, yf, zf));
+            const double x2 = lerp(u, grad_3d(hash(ab), xf, yf - 1.0, zf),
+                                   grad_3d(hash(bb), xf - 1.0, yf - 1.0, zf));
             const double y1 = lerp(v, x1, x2);
 
-            const double x3 = lerp(
-                u,
-                grad_3d(hash(aa + 1), xf      , yf      , zf - 1.0),
-                grad_3d(hash(ba + 1), xf - 1.0, yf      , zf - 1.0)
-            );
-            const double x4 = lerp(
-                u,
-                grad_3d(hash(ab + 1), xf      , yf - 1.0, zf - 1.0),
-                grad_3d(hash(bb + 1), xf - 1.0, yf - 1.0, zf - 1.0)
-            );
+            const double x3 = lerp(u, grad_3d(hash(aa + 1), xf, yf, zf - 1.0),
+                                   grad_3d(hash(ba + 1), xf - 1.0, yf, zf - 1.0));
+            const double x4 = lerp(u, grad_3d(hash(ab + 1), xf, yf - 1.0, zf - 1.0),
+                                   grad_3d(hash(bb + 1), xf - 1.0, yf - 1.0, zf - 1.0));
             const double y2 = lerp(v, x3, x4);
 
             return lerp(w, y1, y2);
         }
     };
-}
+} // namespace godot

@@ -108,6 +108,12 @@ lote), nunca em GDScript. Identificadores, arquivos e pastas ficam em inglês;
 comentários, documentação e commits seguem em português, com mensagens no
 imperativo (por exemplo, `adiciona suporte inicial a SimplexNoise`).
 
+A formatação do código C++ segue o arquivo `.clang-format` na raiz do
+repositório (C++17, base LLVM, 4 espaços de indentação, limite de 100 colunas,
+`NamespaceIndentation: All`, `PointerAlignment: Left` e ordenação automática de
+includes). Antes de abrir um PR, formate os arquivos alterados com
+`clang-format -i` (ou deixe o editor formatar automaticamente via `clangd`).
+
 ## 5. Checklist para pull request
 
 Antes de abrir o PR, valide o núcleo sem precisar de `godot-cpp`:
@@ -120,6 +126,7 @@ ctest --test-dir build-core --output-on-failure
 
 Confirme os pontos abaixo:
 
+- [ ] Código C++ formatado conforme o `.clang-format` da raiz do repositório.
 - [ ] `<algoritmo>_core.hpp` compila sem `godot-cpp` e sem avisos relevantes.
 - [ ] Testes de determinismo (mesma semente gera saída idêntica; sementes
       diferentes geram saídas distintas).

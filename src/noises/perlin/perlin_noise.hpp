@@ -13,11 +13,7 @@ namespace godot {
         // ao GDScript via BIND_ENUM_CONSTANT -- sem isso o Inspector
         // mostra o dropdown, mas PerlinNoise.FADE_QUINTIC não existe no
         // script. Os valores são fixados por static_assert no .cpp.
-        enum FadeType {
-            FADE_NONE = 0,
-            FADE_CUBIC,
-            FADE_QUINTIC
-        };
+        enum FadeType { FADE_NONE = 0, FADE_CUBIC, FADE_QUINTIC };
 
     private:
         PerlinCore _core;
@@ -39,6 +35,6 @@ namespace godot {
         double get_noise_2d(double x, double y) const override;
         double get_noise_3d(double x, double y, double z) const override;
     };
-}
+} // namespace godot
 
 VARIANT_ENUM_CAST(godot::PerlinNoise::FadeType);

@@ -14,25 +14,19 @@ namespace godot {
 
     inline double apply_fractal_shape(FractalKind kind, double v) {
         switch (kind) {
-            case FractalKind::RIDGED:
-                return 1.0 - (2.0 * std::abs(v));
-            case FractalKind::BILLOW:
-                return (2.0 * std::abs(v)) - 1.0;
-            case FractalKind::FBM:
-            default:
-                return v;
+        case FractalKind::RIDGED:
+            return 1.0 - (2.0 * std::abs(v));
+        case FractalKind::BILLOW:
+            return (2.0 * std::abs(v)) - 1.0;
+        case FractalKind::FBM:
+        default:
+            return v;
         }
     }
 
     template <typename F>
-    double calculate_fractal(
-        FractalKind kind,
-        int octaves,
-        double persistence,
-        double lacunarity,
-        double weighted_strength,
-        F evaluate_noise
-    ) {
+    double calculate_fractal(FractalKind kind, int octaves, double persistence, double lacunarity,
+                             double weighted_strength, F evaluate_noise) {
         double total = 0.0;
         double amplitude = 1.0;
         double frequency = 1.0;
@@ -54,4 +48,4 @@ namespace godot {
 
         return max_value > 0.0 ? total / max_value : 0.0;
     }
-}
+} // namespace godot
