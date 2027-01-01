@@ -86,6 +86,8 @@ function(perlin_apply_common_options TARGET_NAME)
         target_compile_options(
             ${TARGET_NAME}
             PRIVATE
+            -Wall
+            -Wextra
             $<$<CONFIG:Release>:-O3>
             $<$<CONFIG:RelWithDebInfo>:-O2>
         )
@@ -120,7 +122,11 @@ endif()
 #-----------------------------------------------------------------------
 
 if(PERLIN_BUILD_EXTENSION)
-    add_subdirectory(godot-cpp)
+    if(CMAKE_VERSION VERSION_GREATER_EQUAL 3.25)
+        add_subdirectory(godot-cpp SYSTEM)
+    else()
+        add_subdirectory(godot-cpp)
+    endif()
 
     add_library(
         perlin_noise

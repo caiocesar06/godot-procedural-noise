@@ -203,6 +203,16 @@ recomendação é mantê-lo desligado, que é o padrão.
 | `PERLIN_BUILD_BENCHMARK` | `ON` | compila o harness de benchmark |
 | `PERLIN_ENABLE_FAST_MATH` | `OFF` | ativa `-ffast-math` em `Release` |
 
+### Padrão de código e qualidade
+
+O build ativa `-Wall -Wextra` nos alvos do projeto (mantendo o submódulo
+`godot-cpp` como `SYSTEM` para não gerar avisos de terceiros). Formatação,
+análise estática e fins de linha são definidos na raiz do repositório por
+`.clang-format`, `.clang-tidy`, `.editorconfig` e `.gitattributes`. Em todo
+push e pull request, a CI verifica automaticamente a formatação com
+`clang-format --dry-run --Werror` antes de compilar a extensão. Detalhes e
+checklist de PR estão em [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ---
 
 ## Adicionando novos algoritmos de ruído

@@ -108,11 +108,24 @@ lote), nunca em GDScript. Identificadores, arquivos e pastas ficam em inglês;
 comentários, documentação e commits seguem em português, com mensagens no
 imperativo (por exemplo, `adiciona suporte inicial a SimplexNoise`).
 
-A formatação do código C++ segue o arquivo `.clang-format` na raiz do
-repositório (C++17, base LLVM, 4 espaços de indentação, limite de 100 colunas,
-`NamespaceIndentation: All`, `PointerAlignment: Left` e ordenação automática de
-includes). Antes de abrir um PR, formate os arquivos alterados com
-`clang-format -i` (ou deixe o editor formatar automaticamente via `clangd`).
+A formatação e a análise estática do código C++ seguem os arquivos na raiz do
+repositório:
+
+- `.clang-format`: estilo C++17, base LLVM, 4 espaços de indentação, limite de
+  100 colunas, `NamespaceIndentation: All`, `PointerAlignment: Left` e
+  ordenação automática de includes. A CI verifica esse padrão em todo push e PR
+  com `clang-format --dry-run --Werror`.
+- `.clang-tidy`: verificações calibradas de `bugprone-*`, `performance-*` e
+  modernizações pontuais (`nullptr`, `override`, `emplace`), filtrando
+  `godot-cpp/`.
+- `.editorconfig` e `.gitattributes`: padronização de fim de linha (`LF`),
+  encoding UTF-8 e indentação para GDScript, shaders, CMake, YAML, JSON e
+  Markdown (além de C/C++).
+
+O `CMakeLists.txt` ativa `-Wall -Wextra` nos alvos do projeto (com `godot-cpp`
+marcado como `SYSTEM` no CMake 3.25+ para evitar ruído do submódulo). Antes de
+abrir um PR, formate os arquivos alterados com `clang-format -i` (ou deixe o
+editor formatar automaticamente via `clangd`).
 
 ## 5. Checklist para pull request
 
@@ -126,7 +139,8 @@ ctest --test-dir build-core --output-on-failure
 
 Confirme os pontos abaixo:
 
-- [ ] Código C++ formatado conforme o `.clang-format` da raiz do repositório.
+- [ ] Código C++ formatado conforme o `.clang-format` da raiz (verificado na CI).
+- [ ] Compilação limpa sob `-Wall -Wextra` e sem novos avisos relevantes do `.clang-tidy`.
 - [ ] `<algoritmo>_core.hpp` compila sem `godot-cpp` e sem avisos relevantes.
 - [ ] Testes de determinismo (mesma semente gera saída idêntica; sementes
       diferentes geram saídas distintas).

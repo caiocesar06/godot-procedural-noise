@@ -25,7 +25,15 @@ jobs:
     - name: Instalar dependências
       run: |
         sudo apt-get update
-        sudo apt-get install -y build-essential cmake ninja-build
+        sudo apt-get install -y build-essential cmake ninja-build python3-venv
+
+    - name: Verificar formatação (clang-format)
+      run: |
+        python3 -m venv /tmp/cf
+        /tmp/cf/bin/pip install -q clang-format
+        /tmp/cf/bin/clang-format --version
+        find src tests benchmark -type f \( -name '*.cpp' -o -name '*.hpp' -o -name '*.h' -o -name '*.c' \) -print0 \
+          | xargs -0 /tmp/cf/bin/clang-format --dry-run --Werror
 
     - name: Configurar (sem godot-cpp)
       run: >-

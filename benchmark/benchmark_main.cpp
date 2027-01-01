@@ -1,8 +1,8 @@
 // Harness de benchmark do núcleo de ruído.
 //
 //
-//   cmake -B build-bench -G Ninja -DPERLIN_BUILD_EXTENSION=OFF \
-//         -DPERLIN_BUILD_BENCHMARK=ON -DCMAKE_BUILD_TYPE=Release
+//   cmake -B build-bench -G Ninja -DPERLIN_BUILD_EXTENSION=OFF -DPERLIN_BUILD_BENCHMARK=ON
+//   -DCMAKE_BUILD_TYPE=Release
 //   cmake --build build-bench
 //   ./build-bench/perlin_benchmark          # tabela legível
 //   ./build-bench/perlin_benchmark --csv    # CSV para o relatório

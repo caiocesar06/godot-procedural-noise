@@ -5,7 +5,6 @@
 #include <cmath>
 #include <cstdint>
 
-
 namespace godot {
 
     enum class FadeMode { NONE, CUBIC, QUINTIC };
